@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIPLECHECK AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111b2d;border-bottom:1px solid #263650}
+header h1{margin:0;color:#65a9ff;font-size:23px}
+header p{color:#9aabc5;font-size:12px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#121e31;border:1px solid #293b56;border-radius:14px;padding:17px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px}
+label{display:block;margin:12px 0 7px;color:#bdcce1;font-size:13px}
+select,input,button{width:100%;padding:13px;border-radius:9px;border:1px solid #344963;background:#0c1728;color:white;font-size:15px}
+input[type=file]{font-size:12px}
+button{background:#246bd4;border:0;font-weight:bold;margin-top:13px}
+button:disabled{opacity:.5}
+.preview{width:100%;max-height:260px;object-fit:contain;margin-top:12px;border-radius:9px;display:none}
+.agent{border-left:4px solid #3988e8}
+.agent h3{margin:0 0 8px;font-size:15px}
+.status{font-size:12px;color:#9aabc5}
+.result{text-align:center}
+.verdict{font-size:27px;font-weight:bold;margin:15px 0}
+.small{font-size:12px;color:#9aabc5;line-height:1.6}
+footer{text-align:center;padding:20px;color:#73849d;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>TRIPLECHECK AI</h1>
+<p>THREE AGENTS. ONE DECISION.</p>
+</header>
+<main>
+<div class="card">
+<h2>Chart Scanner</h2>
+<label>Select market</label>
+<select id="market">
+<option>Forex</option>
+<option>Cryptocurrency</option>
+<option>Stocks</option>
+</select>
+<label>Select timeframe</label>
+<select id="timeframe">
+<option>5 Minutes</option>
+<option>15 Minutes</option>
+<option>1 Hour</option>
+<option>4 Hours</option>
+<option>1 Day</option>
+</select>
+<label>Upload chart screenshot</label>
+<input type="file" id="chart" accept="image/*">
+<img id="preview" class="preview" alt="Chart preview">
+<button id="scan" disabled>START THREE-AGENT ANALYSIS</button>
+<p class="small" id="message">Upload a chart to prepare your analysis.</p>
+</div>
+
+<div class="card agent">
+<h3>01 — Chart Analyst</h3>
+<p class="status" id="a1">Waiting for chart...</p>
+</div>
+<div class="card agent">
+<h3>02 — Strategy Researcher</h3>
+<p class="status" id="a2">Waiting for Agent 1...</p>
+</div>
+<div class="card agent">
+<h3>03 — Chief Risk Auditor</h3>
+<p class="status" id="a3">Waiting for Agent 2...</p>
+</div>
+
+<div class="card result">
+<h2>FINAL DECISION</h2>
+<div class="verdict" id="verdict">AWAITING ANALYSIS</div>
+<p class="small" id="report">Your final report will appear here after the AI agents are connected.</p>
+</div>
+<div class="card">
+<h2>Important Notice</h2>
+<p class="small">This is an experimental prototype. No AI analysis or trading signal is currently connected. Never use this preview as a basis for a real-money trade.</p>
+</div>
+</main>
+<footer>TRIPLECHECK AI · Experimental Prototype</footer>
+<script>
+const chart=document.getElementById('chart');
+const preview=document.getElementById('preview');
+const scan=document.getElementById('scan');
+
+chart.addEventListener('change',()=>{
+const file=chart.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')){
+document.getElementById('message').textContent='Please select an image.';
+return;
+}
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+scan.disabled=false;
+document.getElementById('message').textContent='Chart uploaded locally. AI connection is not yet active.';
+});
+
+scan.addEventListener('click',()=>{
+document.getElementById('a1').textContent='Chart received. Awaiting AI connection.';
+document.getElementById('a2').textContent='Waiting for historical research connection.';
+document.getElementById('a3').textContent='Waiting for independent audit connection.';
+document.getElementById('verdict').textContent='UNCERTAIN';
+document.getElementById('verdict').style.color='#f5bd4f';
+document.getElementById('report').textContent='No trading decision has been made. The three AI agents have not yet been connected.';
+});
+</script>
+</body>
+</html>
